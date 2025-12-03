@@ -1,0 +1,14 @@
+from flask import Flask,render_template,request
+app=Flask(__name__)
+@app.route('/')
+def index():
+    return render_template('form.html')
+@app.route('/submit',method=['POST'])
+def submit():
+    name=request.form['name']
+    roll_no=request.form['roll_no']
+    email=request.form['email']
+    return render_template('result.html',name=name,roll_no=roll_no,email=email)
+if __name__=='__main__':
+    app.run(host='0.0.0.0',port=5000,debug=True)
+    
